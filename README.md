@@ -1,66 +1,257 @@
 # AR Drawing App
 
-App Android de desenho com realidade aumentada. Sobrepõe uma imagem de referência semitransparente sobre a câmera, ancorada no espaço via AR, para servir de guia de decalque ao desenhar em papel, parede ou qualquer superfície física.
+Aplicativo Android de desenho com **Realidade Aumentada**, desenvolvido para utilizar imagens de referência como guia visual durante desenhos em superfícies físicas.
 
-Projeto pessoal — criado porque a maioria dos apps similares no mercado é paga ou carregada de anúncios.
+A aplicação sobrepõe uma imagem semitransparente à visualização da câmera e utiliza **ARCore**, através do **ViroReact**, para posicionar e manter essa referência ancorada no ambiente.
+
+O projeto surgiu como uma alternativa pessoal a aplicativos semelhantes que normalmente possuem limitações, anúncios ou recursos pagos.
+
+---
+
+## Objetivo
+
+Permitir que o usuário:
+
+* escolha uma imagem de referência;
+* posicione essa imagem sobre uma superfície física;
+* ajuste escala, rotação e transparência;
+* utilize a referência como guia para desenhar em papel, parede ou outras superfícies.
+
+O principal desafio técnico do projeto é garantir uma experiência de AR estável e simples de utilizar, especialmente durante a detecção de superfícies e manutenção do posicionamento da imagem.
+
+---
+
+## Tecnologias
+
+* **React Native**
+* **Expo**
+* **TypeScript**
+* **ViroReact**
+* **ARCore**
+* **Android**
+
+### Realidade Aumentada
+
+O projeto utiliza `@reactvision/react-viro` para integração com recursos de realidade aumentada.
+
+No Android, o ViroReact utiliza **ARCore** para:
+
+* detecção de planos;
+* posicionamento de objetos no ambiente;
+* criação de anchors;
+* rastreamento espacial.
+
+---
+
+## Arquitetura da experiência
+
+O fluxo planejado da aplicação é:
+
+```text
+Seleção de imagem
+        ↓
+Preview / preparação
+        ↓
+Inicialização da sessão AR
+        ↓
+Detecção de superfície
+        ↓
+Posicionamento da imagem
+        ↓
+Ajustes de escala / rotação / opacidade
+        ↓
+Imagem ancorada como referência
+```
+
+A estratégia de desenvolvimento prioriza primeiro a validação do núcleo de realidade aumentada antes da construção completa da interface.
+
+---
+
+## Funcionalidades planejadas
+
+### Core AR
+
+* Detecção de superfícies com `ViroARPlaneSelector`
+* Posicionamento de imagem no ambiente
+* Ancoragem espacial da referência
+* Controle de transparência
+* Escala por gesto de pinça
+* Rotação por gestos
+* Reset de posicionamento
+* Bloqueio da posição da imagem
+
+### Imagens
+
+* Seleção pela galeria
+* Captura utilizando câmera
+* Preview antes da sessão AR
+* Ajustes básicos da imagem
+
+### Aplicação
+
+* Tela inicial
+* Histórico local de imagens utilizadas
+* Configurações persistentes
+* Tratamento de permissões
+* Detecção de dispositivos incompatíveis
+* Feedback durante busca por superfícies
+
+---
 
 ## Stack
 
-- **Framework:** React Native (Expo) + TypeScript
-- **Motor AR:** [ViroReact](https://github.com/ReactVision/viro) (`@reactvision/react-viro`) — usa ARCore por trás, no Android
-- **Plataforma:** Android (ARCore) — único foco inicial, sem iOS
-- **Distribuição:** instalação direta via APK/AAB no próprio celular, sem necessidade de publicar na Play Store
+| Camada                 | Tecnologia   |
+| ---------------------- | ------------ |
+| Aplicação              | React Native |
+| Linguagem              | TypeScript   |
+| Ambiente               | Expo         |
+| Realidade Aumentada    | ViroReact    |
+| Tracking AR            | ARCore       |
+| Plataforma inicial     | Android      |
+| Persistência planejada | AsyncStorage |
+
+---
 
 ## Pré-requisitos
 
-- Node.js e ambiente React Native configurado (Android Studio, SDK Android, `ANDROID_HOME`)
-- Dispositivo Android físico compatível com ARCore ([lista oficial de dispositivos suportados](https://developers.google.com/ar/devices))
-- App **Google Play Services for AR** instalado e atualizado no dispositivo de teste
-- ⚠️ AR não funciona em emulador — todo teste precisa ser em aparelho físico
+Para executar o projeto é necessário:
 
-## Como rodar
+* Node.js
+* Android Studio
+* Android SDK configurado
+* variável `ANDROID_HOME`
+* dispositivo Android físico compatível com ARCore
+* Google Play Services for AR instalado e atualizado
+
+> O desenvolvimento e os testes de realidade aumentada são realizados em dispositivo físico compatível com ARCore.
+
+---
+
+## Executando o projeto
 
 ```bash
 npm install
 npx expo run:android
 ```
 
-> Ajustar conforme a configuração final do projeto (Expo prebuild costuma ser necessário para módulos nativos como o ViroReact).
+Como o ViroReact utiliza módulos nativos, pode ser necessário utilizar o fluxo de **Expo Prebuild** durante a configuração do ambiente.
+
+---
 
 ## Roadmap
 
-O desenvolvimento está dividido em fases, sem prazos fixos. A ideia é validar a parte mais arriscada (ancoragem AR) antes de investir em UI e funcionalidades em torno dela.
+O desenvolvimento está dividido em fases para validar primeiro os componentes de maior risco técnico.
 
-- [ ] **Fase 0 — Preparação do ambiente**
-  Validar dispositivo compatível, configurar projeto base a partir do Starter Kit oficial ViroReact + Expo, confirmar permissões de câmera.
+### Fase 0 — Ambiente
 
-- [ ] **Fase 1 — Protótipo do núcleo AR**
-  Detecção de plano (ViroARPlaneSelector), ancoragem de uma imagem de teste, controle de opacidade, teste de estabilidade (drift).
-  *Critério de saída: tocar numa superfície, ver a imagem fixada, ajustar transparência.*
+* [ ] Validar dispositivo compatível com ARCore
+* [ ] Configurar projeto base
+* [ ] Integrar ViroReact
+* [ ] Configurar permissões de câmera
 
-- [ ] **Fase 2 — Seleção de imagem de referência**
-  Galeria (`expo-image-picker`), captura por câmera, preview/crop antes de entrar no modo AR.
+### Fase 1 — Núcleo AR
 
-- [ ] **Fase 3 — Controles de ajuste na cena AR**
-  Slider de opacidade flutuante, pinça para escala, rotação com dois dedos, botão de travar posição, botão de resetar.
+* [ ] Detectar superfícies
+* [ ] Posicionar imagem de teste
+* [ ] Criar anchor espacial
+* [ ] Implementar controle de opacidade
+* [ ] Avaliar estabilidade e drift
 
-- [ ] **Fase 4 — Telas e fluxo completo**
-  Tela inicial, navegação entre telas, histórico local de imagens usadas, tela de configurações (AsyncStorage).
+**Critério de conclusão:** selecionar uma superfície, posicionar uma imagem e mantê-la ancorada enquanto a câmera se movimenta.
 
-- [ ] **Fase 5 — Polimento e estabilidade**
-  Tratamento de permissão negada, detecção de dispositivo incompatível, indicador de "procurando superfície", testes em diferentes condições de luz, performance em sessões longas.
+### Fase 2 — Seleção de imagem
 
-- [ ] **Backlog / extras**
-  Grade de proporção, filtro de contorno (edge detection), espelhamento da imagem, múltiplas imagens por "projeto", suporte a iOS (ARKit).
+* [ ] Seleção pela galeria
+* [ ] Captura pela câmera
+* [ ] Preview da imagem
+* [ ] Preparação para utilização em AR
 
-## Riscos conhecidos
+### Fase 3 — Controles AR
 
-- ARCore exige boa iluminação e superfícies com textura/contraste — superfícies lisas e brancas podem falhar na detecção de plano.
-- Deslizamento (drift) do anchor é uma limitação física do ARCore, não um bug do app.
-- ViroReact é lib de terceiros — pode exigir configuração nativa adicional no setup inicial (ver guia oficial de instalação).
+* [ ] Controle de opacidade
+* [ ] Escala com gesto de pinça
+* [ ] Rotação
+* [ ] Bloqueio de posição
+* [ ] Reset da cena
+
+### Fase 4 — Aplicação completa
+
+* [ ] Tela inicial
+* [ ] Navegação
+* [ ] Histórico local
+* [ ] Configurações
+* [ ] Persistência com AsyncStorage
+
+### Fase 5 — Estabilidade
+
+* [ ] Tratamento de permissões
+* [ ] Dispositivos incompatíveis
+* [ ] Feedback durante detecção de superfície
+* [ ] Testes em diferentes condições de iluminação
+* [ ] Avaliação de performance em sessões longas
+
+---
+
+## Backlog
+
+Possíveis evoluções futuras:
+
+* filtro de contorno / edge detection;
+* grade de proporção;
+* espelhamento de imagem;
+* múltiplas referências por projeto;
+* gerenciamento de projetos;
+* suporte a iOS utilizando ARKit.
+
+---
+
+## Desafios técnicos
+
+### Estabilidade do tracking
+
+A precisão da realidade aumentada depende das informações capturadas pela câmera e pelos sensores do dispositivo.
+
+Superfícies com pouca textura ou ambientes com iluminação inadequada podem reduzir a qualidade da detecção.
+
+### Drift
+
+Pequenos deslocamentos do objeto virtual podem ocorrer durante sessões prolongadas devido às limitações naturais do rastreamento espacial.
+
+### Compatibilidade
+
+A experiência depende de um dispositivo Android com suporte ao ARCore.
+
+### Integração nativa
+
+Como o ViroReact depende de funcionalidades nativas, algumas configurações adicionais podem ser necessárias mesmo utilizando Expo.
+
+---
+
+## Motivação
+
+Este é um projeto pessoal criado tanto para resolver uma necessidade prática quanto para explorar desenvolvimento mobile com tecnologias de realidade aumentada.
+
+O projeto também serve como estudo de:
+
+* integração entre React Native e APIs nativas;
+* tracking espacial;
+* interação por gestos;
+* arquitetura de aplicações mobile;
+* limitações e comportamento de sistemas AR em dispositivos reais.
+
+---
+
+## Status
+
+**Em desenvolvimento.**
+
+O foco atual está na validação do núcleo de realidade aumentada e na estabilidade do posicionamento da imagem antes da implementação das demais funcionalidades.
+
+---
 
 ## Referências
 
-- [ViroReact — docs oficiais](https://viro-community.readme.io/docs/overview)
-- [ViroReact + Expo Starter Kit](https://updates.reactvision.xyz/get-started-with-the-viroreact-and-expo-starter-kit-a9ca88803e5a)
-- [Lista de dispositivos compatíveis com ARCore](https://developers.google.com/ar/devices)
+* [ViroReact](https://github.com/ReactVision/viro)
+* [ViroReact Documentation](https://viro-community.readme.io/docs/overview)
+* [ViroReact + Expo Starter Kit](https://updates.reactvision.xyz/get-started-with-the-viroreact-and-expo-starter-kit-a9ca88803e5a)
+* [ARCore Supported Devices](https://developers.google.com/ar/devices)
